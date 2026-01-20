@@ -7,6 +7,8 @@ import Landing from './pages/Landing'
 import Products from './pages/Products'
 import ViewProducts from './pages/ViewProducts'
 import PageNotFound from './pages/PageNotFound'
+import Cart from './pages/Cart'
+import WishList from './pages/WishList'
 
 
 function App() {
@@ -19,7 +21,10 @@ function App() {
           <Route path='/' element={<Landing/>}/>
           <Route path='/products' element={<Products/>}/>
           <Route path='/viewProducts/:id' element={<ViewProducts/>}/>
+          <Route path='/cart' element={<Cart/>}/>
+          <Route path='/wishlist' element={<WishList/>}/>
           <Route path='*' element={<PageNotFound/>}/>
+          
         </Routes>
       <Footer/>
     </>
