@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react'
-import { Button, Card, Col, Row, Table } from 'react-bootstrap'
+import { useEffect, useState } from 'react'
+import { Button, Card, Col,Table } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import { decrementQuantity, deleteFromCart, incrementQuantity } from '../redux/slices/cartSlice'
-import Products from './Products'
 
 function Cart() {
 

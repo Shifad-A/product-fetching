@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Card, Button } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import { deleteProduct } from '../redux/slices/wishListSlice'
