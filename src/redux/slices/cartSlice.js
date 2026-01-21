@@ -31,7 +31,27 @@ const cartSlice = createSlice({
         items: state.items.filter((item) => item.id !== productId),
       };
     },
+    incrementQuantity(state,action){
+        const product=action.payload
+        const existingProduct=state.items.find(item=>item.id==product.id)
+        existingProduct.quantity++
+        existingProduct.totalPrice=existingProduct.quantity*existingProduct.price  
+    },
+    decrementQuantity(state,action){
+        const product=action.payload
+        const existingProduct=state.items.find(item=>item.id==product.id)
+        if(existingProduct.quantity>1){
+            existingProduct.quantity--
+        
+        existingProduct.totalPrice=existingProduct.quantity*existingProduct.price  
+        }else{
+            return {
+        ...state,
+        items: state.items.filter((item) => item.id !== product.id),
+      };
+        }
+    }
   },
 });
-export const { addToCart, deleteFromCart } = cartSlice.actions;
+export const { addToCart, deleteFromCart,incrementQuantity,decrementQuantity } = cartSlice.actions;
 export default cartSlice.reducer;

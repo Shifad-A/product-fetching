@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from 'react'
 import { Button, Card, Col, Row, Table } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
-import { deleteFromCart } from '../redux/slices/cartSlice'
+import { decrementQuantity, deleteFromCart, incrementQuantity } from '../redux/slices/cartSlice'
+import Products from './Products'
 
 function Cart() {
 
     const dispatch=useDispatch()
-    const [table,setTable]=useState(true)
+    const [product,setProduct]=useState([])
     const cartArray= useSelector((state)=>state.cart)
     console.log(cartArray);
 
     useEffect(()=>{
-        setTable(cartArray.items)   
+        setProduct(cartArray.items)   
     })
     
     return (
@@ -33,8 +34,8 @@ function Cart() {
                             </thead> 
                             <tbody >
                                 {
-                                    table.length>0?
-                                    table.map((item)=>(
+                                    product.length>0?
+                                    product.map((item)=>(
                                         <tr>
                                     <td>{item.id}</td>
                                     <td colSpan={2}>{item.title}</td>
@@ -43,12 +44,12 @@ function Cart() {
                                     </td>
                                     <td>
                                         <div className='d-flex justify-content-between'>
-                                            <Button>+</Button>
+                                            <Button onClick={()=>dispatch(decrementQuantity(item))}>-</Button>
                                             <Card className='p-2'>{item.quantity}</Card>
-                                            <Button>+</Button>
+                                            <Button onClick={()=>dispatch(incrementQuantity(item))}>+</Button>
                                         </div>
                                     </td>
-                                    <td>{item.price}</td>
+                                    <td>{item.totalPrice}</td>
                                     <td>
                                        <Button onClick={()=>dispatch(deleteFromCart(item.id))}  variant='' >
                                          <img src="https://cdn-icons-png.flaticon.com/512/3405/3405244.png" width={'30px'} alt="" />
@@ -70,7 +71,9 @@ function Cart() {
                     <Card style={{ width: '300px', height: '200px', padding: "10px" }}>
                         <div className='text-center p-2 d-flex flex-column gap-3 '>
                             <h5>Cart Summery</h5>
-                            <h4>TOTAL :$190</h4>
+                            <h4>TOTAL :{
+                                Math.ceil(cartArray.items.reduce((sum,item)=>sum+item.totalPrice,0))
+                                }</h4>
                             <Button>Buy Now</Button>
                         </div>
                     </Card>
