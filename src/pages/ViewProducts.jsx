@@ -29,11 +29,11 @@ function ViewProducts() {
     return (
         <div>
             <section>
-                <Row className='p-5'>
-                    <Col className='p-5'>
+                <div className='p-5 d-flex justify-content-center'>
+                    <div className='p-5'>
                         <img src={product.thumbnail} alt="" width="500px" />
-                    </Col>
-                    <Col className='p-5'>
+                    </div>
+                    <div className='p-5'>
                         <div className='p-5'>
                             <h3 className='text-center p-4'>{product.title}</h3>
                             <p>{product.description}</p>
@@ -43,8 +43,8 @@ function ViewProducts() {
                                 <Button onClick={()=>dispatch(addToCart(product))} variant="dark">Add To Cart</Button>
                             </div>
                         </div>
-                    </Col>
-                </Row>
+                    </div>
+                </div>
             </section>
         </div>
     )

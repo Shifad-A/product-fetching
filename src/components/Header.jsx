@@ -1,42 +1,48 @@
-import React from 'react'
-import { Button } from 'react-bootstrap';
-import Container from 'react-bootstrap/Container';
-import Nav from 'react-bootstrap/Nav';
-import Navbar from 'react-bootstrap/Navbar';
-import { TiShoppingCart } from "react-icons/ti";
-import { Link } from 'react-router-dom';
-
+import React from "react";
+import { Container, Nav, Navbar } from "react-bootstrap";
+import { Link } from "react-router-dom";
 
 function Header() {
-    return (
-        <div>
-            <Navbar expand="lg" className="bg-dark">
-                <Container>
-                    <Navbar.Brand className='text-light fw-bold' href="#home"><TiShoppingCart /><span className='p-2'>ShopNShop</span></Navbar.Brand>
-                    <Navbar.Toggle aria-controls="basic-navbar-nav" />
-                    <Navbar.Collapse id="basic-navbar-nav">
-                        <Nav className="me-auto d-flex gap-2">
-                            <Link className='text-light' to="#">
-                                <Button variant="outline-light">Home</Button>
-                            </Link>
-                            <Link className='text-light' to="/Products">
-                                <Button variant="outline-light">AllProducts</Button>
-                            </Link>
-                            <Link className='text-light' to="/cart">
-                                <Button variant="outline-light">cart</Button>
+  return (
+    <Navbar expand="lg" bg="dark" data-bs-theme="dark" className="shadow-lg">
+      <Container>
+        <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-2">
+          <img
+          src="https://cdn-icons-png.flaticon.com/512/2038/2038767.png"
+            alt="logo"
+            width="40"
+            height="40"
+            className="rounded-circle shadow-sm"
+          />
+          <span>
+            SHOP <span className="fw-bold fs-4">N</span> SHOP
+          </span>
+        </Navbar.Brand>
 
-                            </Link>
-                            <Link className='text-light' to="/wishlist">
-                                <Button variant="outline-light">wishlist</Button>
+        <Navbar.Toggle aria-controls="basic-navbar-nav" />
 
-                            </Link>
+        <Navbar.Collapse id="basic-navbar-nav">
+          <Nav className="me-auto ms-3">
+            <Nav.Link as={Link} to="/" className="text-light">
+              Home
+            </Nav.Link>
+            <Nav.Link as={Link} to="/products" className="text-light">
+              View All
+            </Nav.Link>
+          </Nav>
+          <Nav className="ms-auto">
+            <Nav.Link as={Link} to="/cart" className="text-light">
+              Cart
+            </Nav.Link>
 
-                        </Nav>
-                    </Navbar.Collapse>
-                </Container>
-            </Navbar>
-        </div>
-    )
+            <Nav.Link as={Link} to="/wishlist" className="text-light">
+              Wishlist
+            </Nav.Link>
+          </Nav>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
+  );
 }
 
-export default Header
+export default Header;

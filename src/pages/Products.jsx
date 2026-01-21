@@ -30,7 +30,7 @@ function Products() {
         <div>
             <section>
                 <h1 className='text-center p-3 fw-bold'>All products</h1>
-                <Row className='p-5'>
+                <Row className='p-5 d-flex flex-wrap'>
                     {products.length > 0 ?
                         products.map((item) => (
                             <Col className='p-4'>

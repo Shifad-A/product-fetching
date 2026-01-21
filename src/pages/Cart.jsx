@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { Button, Card, Col, Row, Table } from 'react-bootstrap'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { deleteFromCart } from '../redux/slices/cartSlice'
 
 function Cart() {
+
+    const dispatch=useDispatch()
     const [table,setTable]=useState(true)
     const cartArray= useSelector((state)=>state.cart)
     console.log(cartArray);
@@ -17,7 +20,7 @@ function Cart() {
                 <Col className=''>
                     <h3>Product Details</h3>
                     <Card className='p-2'>
-                        <Table className="table table-borderless">
+                        <Table className="table table-borderless ">
                             <thead>
                                 <tr>
                                     <th>id</th>
@@ -39,15 +42,17 @@ function Cart() {
                                         <img src={item.thumbnail} width={'50px'} alt="" />
                                     </td>
                                     <td>
-                                        <div className='d-flex'>
+                                        <div className='d-flex justify-content-between'>
                                             <Button>+</Button>
-                                            <Card className='p-2'>1</Card>
+                                            <Card className='p-2'>{item.quantity}</Card>
                                             <Button>+</Button>
                                         </div>
                                     </td>
                                     <td>{item.price}</td>
                                     <td>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3405/3405244.png" width={'30px'} alt="" />
+                                       <Button onClick={()=>dispatch(deleteFromCart(item.id))}  variant='' >
+                                         <img src="https://cdn-icons-png.flaticon.com/512/3405/3405244.png" width={'30px'} alt="" />
+                                       </Button>
                                     </td>
                                 </tr>
                                     ))  
@@ -55,10 +60,7 @@ function Cart() {
                                 <tr>
                                     <td>nodata</td>
                                 </tr>
-
                                 }
-                                
-                                
                             </tbody>
                         </Table>
                     </Card>
